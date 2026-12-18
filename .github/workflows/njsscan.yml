@@ -1,11 +1,5 @@
 name: NodeJSScan
-
-on:
-  schedule:
-    - cron: '0 12 * * 4'
-
 permissions: read-all
-
 jobs:
   nodejsscan:
     name: NodeJS Scan
@@ -14,23 +8,21 @@ jobs:
       security-events: write
       actions: read
       contents: read
-
     steps:
-      - name: Checkout the code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-
-      - name: Setup Python
-        uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
-        with:
-          python-version: '3.12'
-
-      - name: nodejsscan scan
-        id: njsscan
-        uses: ajinabraham/njsscan-action@231750a435d85095d33be7d192d52ec650625146
-        with:
-          args: '. --sarif --output results.sarif || true'
-
-      - name: Upload njsscan report
-        uses: github/codeql-action/upload-sarif@aa578102511db1f4524ed59b8cc2bae4f6e88195
-        with:
-          sarif_file: results.sarif
+    - name: Checkout the code
+      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+    - name: Setup Python
+      uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
+      with:
+        python-version: '3.12'
+    - name: nodejsscan scan
+      id: njsscan
+      uses: ajinabraham/njsscan-action@231750a435d85095d33be7d192d52ec650625146
+      with:
+        args: . --sarif --output results.sarif || true
+    - name: Upload njsscan report
+      uses: github/codeql-action/upload-sarif@aa578102511db1f4524ed59b8cc2bae4f6e88195
+      with:
+        sarif_file: results.sarif
+'on':
+  workflow_dispatch: null
